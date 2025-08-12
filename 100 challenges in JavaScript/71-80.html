@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>71-80</title>
+</head>
+<body>
+  <h1>Check the console to see the results</h1>
+
+  <script>
+    // 71. Check If an Object is an Array
+    function isArray(obj) {
+      return Array.isArray(obj);
+    }
+    console.log("Is [1,2,3] an array?", isArray([1, 2, 3]));
+    console.log("Is {} an array?", isArray({}));
+
+    // 72. Empty an Array
+    function emptyArray(arr) {
+      arr.length = 0;
+      return arr;
+    }
+    let arrToEmpty = [1, 2, 3];
+    console.log("Before emptying:", arrToEmpty);
+    emptyArray(arrToEmpty);
+    console.log("After emptying:", arrToEmpty);
+
+    // 73. Add Element to Start of an Array
+    function addToStart(arr, element) {
+      arr.unshift(element);
+      return arr;
+    }
+    console.log("Add to start:", addToStart([2, 3, 4], 1));
+
+    // 74. Remove Duplicates from an Array
+    function removeDuplicates(arr) {
+      return [...new Set(arr)];
+    }
+    console.log("No duplicates:", removeDuplicates([1, 2, 2, 3, 4, 4]));
+
+    // 75. Merge Two Arrays and Remove Duplicate Items
+    function mergeUnique(arr1, arr2) {
+      return [...new Set([...arr1, ...arr2])];
+    }
+    console.log("Merged unique:", mergeUnique([1, 2, 3], [2, 3, 4]));
+
+    // 76. Sort Array of Objects by Property Values
+    function sortByProperty(arr, prop) {
+      return arr.sort((a, b) => (a[prop] > b[prop] ? 1 : -1));
+    }
+    const objs = [{name: "Zara"}, {name: "Alice"}, {name: "Bob"}];
+    console.log("Sorted by name:", sortByProperty(objs, "name"));
+
+    // 77. Create Two Dimensional Array
+    function create2DArray(rows, cols) {
+      let arr = [];
+      for (let i = 0; i < rows; i++) {
+        arr[i] = [];
+        for (let j = 0; j < cols; j++) {
+          arr[i][j] = i * cols + j + 1;
+        }
+      }
+      return arr;
+    }
+    console.log("2D Array:", create2DArray(3, 4));
+
+    // 78. Extract Given Property Values from Objects as Array
+    function extractProperty(arr, prop) {
+      return arr.map(item => item[prop]);
+    }
+    const people = [{name: "John", age: 25}, {name: "Jane", age: 30}];
+    console.log("Extracted names:", extractProperty(people, "name"));
+
+    // 79. Compare Elements of Two Arrays
+    function arraysEqual(arr1, arr2) {
+      if (arr1.length !== arr2.length) return false;
+      for (let i = 0; i < arr1.length; i++) {
+        if (arr1[i] !== arr2[i]) return false;
+      }
+      return true;
+    }
+    console.log("Arrays equal?", arraysEqual([1,2,3], [1,2,3]));
+    console.log("Arrays equal?", arraysEqual([1,2,3], [3,2,1]));
+
+    // 80. Get Random Item from an Array
+    function getRandomItem(arr) {
+      let index = Math.floor(Math.random() * arr.length);
+      return arr[index];
+    }
+    console.log("Random item:", getRandomItem([10, 20, 30, 40, 50]));
+  </script>
+</body>
+</html>

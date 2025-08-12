@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>51-60</title>
+</head>
+<body>
+    <h1>Check the console to see the results</h1>
+
+    <script>
+        // 51. Format Numbers as Currency Strings
+        function formatCurrency(amount, currency = "USD") {
+            return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount);
+        }
+        console.log("Formatted currency:", formatCurrency(123456.789));
+
+        // 52. Generate a Random String
+        function generateRandomString(length) {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+            let result = "";
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+        console.log("Random string:", generateRandomString(10));
+
+        // 53. Check If a String Starts with Another String
+        function startsWithString(str, start) {
+            return str.startsWith(start);
+        }
+        console.log("Starts with 'Hello'?", startsWithString("Hello World", "Hello"));
+
+        // 54. Trim a String
+        let strTrim = "   Hello World   ";
+        console.log("Trimmed string:", strTrim.trim());
+
+        // 55. Convert Objects to Strings
+        let obj = { name: "Alice", age: 25 };
+        console.log("JSON string:", JSON.stringify(obj));
+
+        // 56. Check Whether a String Contains a Substring
+        function containsSubstring(str, sub) {
+            return str.includes(sub);
+        }
+        console.log("Contains 'World'?", containsSubstring("Hello World", "World"));
+
+        // 57. Compare Two Strings
+        function compareStrings(str1, str2) {
+            return str1 === str2;
+        }
+        console.log("Are strings equal?", compareStrings("abc", "abc"));
+
+        // 58. Encode a String to Base64
+        function encodeBase64(str) {
+            return btoa(str);
+        }
+        console.log("Base64 encoded:", encodeBase64("Hello World"));
+
+        // 59. Replace All Instances of a Character in a String
+        function replaceAllChars(str, charToReplace, replacement) {
+            return str.split(charToReplace).join(replacement);
+        }
+        console.log("Replace 'o' with '0':", replaceAllChars("Hello World", "o", "0"));
+
+        // 60. Replace All Line Breaks with <br>
+        function replaceLineBreaks(str) {
+            return str.replace(/\n/g, "<br>");
+        }
+        let textWithBreaks = "Line one\nLine two\nLine three";
+        console.log("With <br> tags:", replaceLineBreaks(textWithBreaks));
+    </script>
+</body>
+</html>

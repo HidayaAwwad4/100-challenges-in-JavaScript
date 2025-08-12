@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>81-90</title>
+</head>
+<body>
+  <h1>Check the console to see the results</h1>
+
+  <script>
+    // 81. Perform Intersection Between Two Arrays
+    function intersection(arr1, arr2) {
+      return arr1.filter(value => arr2.includes(value));
+    }
+    console.log("Intersection:", intersection([1, 2, 3], [2, 3, 4]));
+
+    // 82. Split Array into Smaller Chunks
+    function chunkArray(arr, size) {
+      let chunks = [];
+      for (let i = 0; i < arr.length; i += size) {
+        chunks.push(arr.slice(i, i + size));
+      }
+      return chunks;
+    }
+    console.log("Chunks:", chunkArray([1,2,3,4,5,6,7], 3));
+
+    // 84. Get File Extension
+    function getFileExtension(filename) {
+      return filename.split('.').pop();
+    }
+    console.log("File extension:", getFileExtension("photo.jpg"));
+
+    // 85. Check if a Variable is Undefined or Null
+    function isUndefinedOrNull(value) {
+      return value === undefined || value === null;
+    }
+    console.log("Is undefined or null?", isUndefinedOrNull(null));
+    console.log("Is undefined or null?", isUndefinedOrNull(undefined));
+    console.log("Is undefined or null?", isUndefinedOrNull(0));
+
+    // 86. Set a Default Parameter Value for a Function
+    function greet(name = "Guest") {
+      return `Hello, ${name}!`;
+    }
+    console.log(greet());
+    console.log(greet("Alice"));
+
+    // 87. Illustrate Different Set Operations
+    const setA = new Set([1, 2, 3, 4]);
+    const setB = new Set([3, 4, 5, 6]);
+
+    // Union
+    const union = new Set([...setA, ...setB]);
+    console.log("Union:", [...union]);
+
+    // Intersection
+    const intersectionSet = new Set([...setA].filter(x => setB.has(x)));
+    console.log("Intersection:", [...intersectionSet]);
+
+    // Difference (A - B)
+    const difference = new Set([...setA].filter(x => !setB.has(x)));
+    console.log("Difference (A - B):", [...difference]);
+
+    // 88. Generate a Random Number Between Two Numbers
+    function randomBetween(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    console.log("Random between 5 and 15:", randomBetween(5, 15));
+
+    // 89. Get the Current URL
+    console.log("Current URL:", window.location.href);
+
+    // 90. Validate an Email Address
+    function validateEmail(email) {
+      const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return regex.test(email);
+    }
+    console.log("Is valid email (test@example.com)?", validateEmail("test@example.com"));
+    console.log("Is valid email (test.example.com)?", validateEmail("test.example.com"));
+  </script>
+</body>
+</html>

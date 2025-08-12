@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>21-30</title>
+</head>
+<body>
+    <h1>Check the console to see the results</h1>
+
+    <script>
+        // 21. Sum of First n Natural Numbers
+        function sumNaturalNumbers(n) {
+            return (n * (n + 1)) / 2;
+        }
+        console.log("Sum of first 10 natural numbers:", sumNaturalNumbers(10));
+
+        // 22. Check If Two Numbers Have Same Last Digit
+        function sameLastDigit(a, b) {
+            return a % 10 === b % 10;
+        }
+        console.log("Do 27 and 57 have same last digit?", sameLastDigit(27, 57));
+
+        // 23. Find HCF (GCD)
+        function gcd(a, b) {
+            while (b) {
+                [a, b] = [b, a % b];
+            }
+            return a;
+        }
+        console.log("GCD of 48 and 18:", gcd(48, 18));
+
+        // 24. Find LCM
+        function lcm(a, b) {
+            return (a * b) / gcd(a, b);
+        }
+        console.log("LCM of 4 and 6:", lcm(4, 6));
+
+        // 25. Find Factors of a Number
+        function factors(num) {
+            let result = [];
+            for (let i = 1; i <= num; i++) {
+                if (num % i === 0) result.push(i);
+            }
+            return result;
+        }
+        console.log("Factors of 28:", factors(28));
+
+        // 26. Sum of Natural Numbers Using Recursion
+        function sumNaturalRecursive(n) {
+            if (n <= 1) return n;
+            return n + sumNaturalRecursive(n - 1);
+        }
+        console.log("Recursive sum of first 10 natural numbers:", sumNaturalRecursive(10));
+
+        // 27. Guess a Random Number (simulation)
+        function guessNumber(userGuess) {
+            let randomNum = Math.floor(Math.random() * 100) + 1;
+            return { randomNum, correct: userGuess === randomNum };
+        }
+        console.log("Guessing game result:", guessNumber(50));
+
+        // 28. Shuffle Deck of Cards
+        function shuffleDeck() {
+            let suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades'];
+            let values = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+            let deck = [];
+
+            for (let suit of suits) {
+                for (let value of values) {
+                    deck.push(`${value} of ${suit}`);
+                }
+            }
+
+            for (let i = deck.length - 1; i > 0; i--) {
+                let j = Math.floor(Math.random() * (i + 1));
+                [deck[i], deck[j]] = [deck[j], deck[i]];
+            }
+
+            return deck;
+        }
+        console.log("Shuffled deck:", shuffleDeck());
+
+        // 29. Fibonacci Sequence Using Recursion
+        function fibonacciRecursive(n) {
+            if (n <= 1) return n;
+            return fibonacciRecursive(n - 1) + fibonacciRecursive(n - 2);
+        }
+        let fibSeq = [];
+        for (let i = 0; i < 10; i++) {
+            fibSeq.push(fibonacciRecursive(i));
+        }
+        console.log("First 10 Fibonacci numbers (recursive):", fibSeq);
+
+        // 30. Factorial Using Recursion
+        function factorialRecursive(n) {
+            if (n <= 1) return 1;
+            return n * factorialRecursive(n - 1);
+        }
+        console.log("Factorial of 5 (recursive):", factorialRecursive(5));
+    </script>
+</body>
+</html>

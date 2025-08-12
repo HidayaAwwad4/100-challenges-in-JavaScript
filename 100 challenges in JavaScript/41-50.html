@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>41-50</title>
+</head>
+<body>
+    <h1>Check the console to see the results</h1>
+
+    <script>
+        // 41. Remove a Property from an Object
+        let user = { name: "Alice", age: 25, city: "Paris" };
+        delete user.city;
+        console.log("After removing property:", user);
+
+        // 42. Check Whether a String Starts and Ends with Certain Characters
+        function startsAndEnds(str, startChar, endChar) {
+            return str.startsWith(startChar) && str.endsWith(endChar);
+        }
+        console.log("Starts with 'H' and ends with 'o'?", startsAndEnds("Hello", "H", "o"));
+
+        // 43. Check If a Key Exists in an Object
+        function keyExists(obj, key) {
+            return key in obj;
+        }
+        console.log("Key 'age' exists?", keyExists({ name: "Bob", age: 30 }, "age"));
+
+        // 44. Clone a JavaScript Object
+        let original = { a: 1, b: 2 };
+        let clone1 = Object.assign({}, original);
+        let clone2 = { ...original };
+        let clone3 = JSON.parse(JSON.stringify(original));
+        console.log("Clone using Object.assign:", clone1);
+        console.log("Clone using spread:", clone2);
+        console.log("Clone using JSON:", clone3);
+
+        // 45. Loop Through an Object
+        let objLoop = { x: 10, y: 20, z: 30 };
+        for (let key in objLoop) {
+            console.log(`${key}: ${objLoop[key]}`);
+        }
+
+        // 46. Merge Properties of Two Objects
+        function mergeObjects(obj1, obj2) {
+            return { ...obj1, ...obj2 };
+        }
+        console.log("Merged object:", mergeObjects({ a: 1, b: 2 }, { b: 3, c: 4 }));
+
+        // 47. Count the Number of Keys/Properties in an Object
+        function countKeys(obj) {
+            return Object.keys(obj).length;
+        }
+        console.log("Number of keys:", countKeys({ name: "John", age: 40, job: "Dev" }));
+
+        // 48. Add Key/Value Pair to an Object
+        function addKeyValue(obj, key, value) {
+            obj[key] = value;
+            return obj;
+        }
+        console.log("After adding key-value:", addKeyValue({ a: 1 }, "b", 2));
+
+        // 49. Replace All Occurrences of a String
+        function replaceAllOccurrences(str, find, replace) {
+            return str.split(find).join(replace);
+        }
+        console.log("Replace all 'cat' with 'dog':", replaceAllOccurrences("cat and cat", "cat", "dog"));
+
+        // 50. Create Multiline Strings
+        let multiline = `This is line one
+This is line two
+This is line three`;
+        console.log("Multiline string:\n" + multiline);
+    </script>
+</body>
+</html>

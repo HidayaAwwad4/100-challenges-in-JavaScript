@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>31-40</title>
+</head>
+<body>
+    <h1>Check the console to see the results</h1>
+
+    <script>
+        // 31. Convert Decimal to Binary
+        function decimalToBinary(num) {
+            return num.toString(2);
+        }
+        console.log("Binary of 10:", decimalToBinary(10));
+
+        // 32. Find ASCII Value of Character
+        function asciiValue(char) {
+            return char.charCodeAt(0);
+        }
+        console.log("ASCII value of 'A':", asciiValue('A'));
+
+        // 33. Check Whether a String is Palindrome
+        function isPalindrome(str) {
+            str = str.toLowerCase().replace(/[^a-z0-9]/g, '');
+            return str === str.split('').reverse().join('');
+        }
+        console.log("'madam' is palindrome?", isPalindrome("madam"));
+
+        // 34. Sort Words in Alphabetical Order
+        function sortWords(sentence) {
+            return sentence.split(' ').sort().join(' ');
+        }
+        console.log("Sorted words:", sortWords("the quick brown fox"));
+
+        // 35. Replace Characters in a String
+        function replaceChar(str, oldChar, newChar) {
+            return str.split(oldChar).join(newChar);
+        }
+        console.log("Replace 'o' with '0' in 'hello world':", replaceChar("hello world", "o", "0"));
+
+        // 36. Reverse a String
+        function reverseString(str) {
+            let reversed = "";
+            for (let i = str.length - 1; i >= 0; i--) {
+                reversed += str[i];
+            }
+            return reversed;
+        }
+        console.log("Reverse of 'hello':", reverseString("hello"));
+
+        // 37. Create Objects in Different Ways
+        // Object literal
+        let objLiteral = { name: "Alice", age: 25 };
+        // Constructor function
+        function Person(name, age) {
+            this.name = name;
+            this.age = age;
+        }
+        let objConstructor = new Person("Bob", 30);
+        // Object.create
+        let proto = { greet() { return "Hello"; } };
+        let objCreate = Object.create(proto);
+        objCreate.name = "Charlie";
+        console.log("Object literal:", objLiteral);
+        console.log("Constructor object:", objConstructor);
+        console.log("Object.create:", objCreate);
+
+        // 38. Count the Occurrences of a Character in a String
+        function countChar(str, char) {
+            return str.split(char).length - 1;
+        }
+        console.log("Occurrences of 'l' in 'hello world':", countChar("hello world", "l"));
+
+        // 39. Convert First Letter of a String to Uppercase
+        function capitalizeFirst(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+        console.log("Capitalize 'hello':", capitalizeFirst("hello"));
+
+        // 40. Count the Number of Vowels in a String
+        function countVowels(str) {
+            let matches = str.match(/[aeiou]/gi);
+            return matches ? matches.length : 0;
+        }
+        console.log("Number of vowels in 'hello world':", countVowels("hello world"));
+    </script>
+</body>
+</html>

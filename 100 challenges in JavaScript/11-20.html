@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>11-20</title>
+</head>
+<body>
+    <h1>Check the console to see the results</h1>
+
+    <script>
+        // 11. Check If a Number is Odd or Even
+        function isOddOrEven(num) {
+            return num % 2 === 0 ? "Even" : "Odd";
+        }
+        console.log("7 is:", isOddOrEven(7));
+
+        // 12. Find the Largest Among Three Numbers
+        function largestOfThree(a, b, c) {
+            return Math.max(a, b, c);
+        }
+        console.log("Largest among 5, 9, 3:", largestOfThree(5, 9, 3));
+
+        // 13. Check If a Number is Prime
+        function isPrime(num) {
+            if (num <= 1) return false;
+            for (let i = 2; i <= Math.sqrt(num); i++) {
+                if (num % i === 0) return false;
+            }
+            return true;
+        }
+        console.log("Is 11 prime?", isPrime(11));
+
+        // 14. Print All Prime Numbers in an Interval
+        function printPrimes(start, end) {
+            let primes = [];
+            for (let i = start; i <= end; i++) {
+                if (isPrime(i)) primes.push(i);
+            }
+            return primes;
+        }
+        console.log("Primes between 10 and 30:", printPrimes(10, 30));
+
+        // 15. Find the Factorial of a Number
+        function factorial(n) {
+            let result = 1;
+            for (let i = 1; i <= n; i++) {
+                result *= i;
+            }
+            return result;
+        }
+        console.log("Factorial of 5:", factorial(5));
+
+        // 16. Display the Multiplication Table
+        function multiplicationTable(num) {
+            let table = [];
+            for (let i = 1; i <= 10; i++) {
+                table.push(`${num} x ${i} = ${num * i}`);
+            }
+            return table;
+        }
+        console.log("Multiplication Table for 7:", multiplicationTable(7));
+
+        // 17. Print Fibonacci Sequence
+        function fibonacci(n) {
+            let seq = [0, 1];
+            for (let i = 2; i < n; i++) {
+                seq.push(seq[i - 1] + seq[i - 2]);
+            }
+            return seq.slice(0, n);
+        }
+        console.log("First 10 Fibonacci numbers:", fibonacci(10));
+
+        // 18. Check Armstrong Number
+        function isArmstrong(num) {
+            let digits = num.toString().split('');
+            let power = digits.length;
+            let sum = digits.reduce((acc, d) => acc + Math.pow(parseInt(d), power), 0);
+            return sum === num;
+        }
+        console.log("Is 153 Armstrong?", isArmstrong(153));
+
+        // 19. Find Armstrong Numbers in an Interval
+        function armstrongInRange(start, end) {
+            let results = [];
+            for (let i = start; i <= end; i++) {
+                if (isArmstrong(i)) results.push(i);
+            }
+            return results;
+        }
+        console.log("Armstrong numbers between 100 and 500:", armstrongInRange(100, 500));
+
+        // 20. Simple Calculator
+        function calculator(a, b, operation) {
+            switch (operation) {
+                case "add": return a + b;
+                case "subtract": return a - b;
+                case "multiply": return a * b;
+                case "divide": return b !== 0 ? a / b : "Error: Division by zero";
+                default: return "Invalid operation";
+            }
+        }
+        console.log("Calculator add:", calculator(5, 3, "add"));
+        console.log("Calculator subtract:", calculator(5, 3, "subtract"));
+        console.log("Calculator multiply:", calculator(5, 3, "multiply"));
+        console.log("Calculator divide:", calculator(5, 3, "divide"));
+    </script>
+</body>
+</html>

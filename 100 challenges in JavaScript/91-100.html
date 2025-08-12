@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>91-100</title>
+</head>
+<body>
+  <h1>Check the Console for Results</h1>
+</body>
+<script>
+  // 91. Check if a Variable is a Function
+  function isFunction(variable) {
+    return typeof variable === 'function';
+  }
+  console.log("91. isFunction(() => {}):", isFunction(() => {}));
+  console.log("91. isFunction(123):", isFunction(123));
+
+  // 92. Work With Constants
+  const PI = 3.14159;
+  const MAX_USERS = 100;
+  console.log("92. Constants: PI =", PI, ", MAX_USERS =", MAX_USERS);
+
+  // 93. Pass Parameter to a setTimeout() Function
+  function greet(name) {
+    console.log("93. Hello, " + name);
+  }
+  setTimeout(greet, 1000, "Alice");
+
+  // 94. Generate a Range of Numbers and Characters
+  function generateRange(start, end) {
+    const range = [];
+    if (typeof start === 'number' && typeof end === 'number') {
+      for (let i = start; i <= end; i++) {
+        range.push(i);
+      }
+    } else if (typeof start === 'string' && typeof end === 'string') {
+      let startCode = start.charCodeAt(0);
+      let endCode = end.charCodeAt(0);
+      for (let i = startCode; i <= endCode; i++) {
+        range.push(String.fromCharCode(i));
+      }
+    }
+    return range;
+  }
+  console.log("94. Number Range 1-5:", generateRange(1, 5));
+  console.log("94. Char Range a-e:", generateRange('a', 'e'));
+
+  // 95. Perform Function Overloading
+  function overloaded() {
+    if (arguments.length === 0) return "No arguments";
+    if (arguments.length === 1) return "One argument: " + arguments[0];
+    if (arguments.length === 2) return "Sum: " + (arguments[0] + arguments[1]);
+    return "More than two arguments";
+  }
+  console.log("95. overloaded():", overloaded());
+  console.log("95. overloaded(5):", overloaded(5));
+  console.log("95. overloaded(5,10):", overloaded(5, 10));
+  console.log("95. overloaded(1,2,3):", overloaded(1, 2, 3));
+
+  // 96. Implement a Stack
+  class Stack {
+    constructor() {
+      this.items = [];
+    }
+    push(element) {
+      this.items.push(element);
+    }
+    pop() {
+      if(this.items.length === 0) return "Stack is empty";
+      return this.items.pop();
+    }
+    peek() {
+      return this.items[this.items.length - 1];
+    }
+  }
+  const stack = new Stack();
+  stack.push(1);
+  stack.push(2);
+  console.log("96. Stack peek:", stack.peek());
+  console.log("96. Stack pop:", stack.pop());
+  console.log("96. Stack pop:", stack.pop());
+  console.log("96. Stack pop:", stack.pop());
+
+  // 97. Implement a Queue
+  class Queue {
+    constructor() {
+      this.items = [];
+    }
+    enqueue(element) {
+      this.items.push(element);
+    }
+    dequeue() {
+      if(this.items.length === 0) return "Queue is empty";
+      return this.items.shift();
+    }
+    peek() {
+      return this.items[0];
+    }
+  }
+  const queue = new Queue();
+  queue.enqueue("a");
+  queue.enqueue("b");
+  console.log("97. Queue peek:", queue.peek());
+  console.log("97. Queue dequeue:", queue.dequeue());
+  console.log("97. Queue dequeue:", queue.dequeue());
+  console.log("97. Queue dequeue:", queue.dequeue());
+
+  // 98. Check if a Number is Float or Integer
+  function checkNumberType(num) {
+    return Number.isInteger(num) ? "Integer" : "Float";
+  }
+  console.log("98. checkNumberType(4):", checkNumberType(4));
+  console.log("98. checkNumberType(4.5):", checkNumberType(4.5));
+
+  // 99. Pass a Function as a Parameter
+  function executeFunction(func) {
+    func();
+  }
+  executeFunction(() => console.log("99. Function passed as parameter executed"));
+
+  // 100. Get the Dimensions of an Image
+  window.onload = function() {
+    const img = document.createElement('img');
+    img.src = "https://i.pinimg.com/736x/1c/02/aa/1c02aae7c6516ef12be8d0f8aa79130c.jpg";
+    img.onload = function() {
+      console.log("100. Image width:", img.width);
+      console.log("100. Image height:", img.height);
+    }
+    document.body.appendChild(img);
+  }
+</script>
+</html>

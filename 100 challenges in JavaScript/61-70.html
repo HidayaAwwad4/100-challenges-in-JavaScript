@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>61-70</title>
+</head>
+<body>
+    <h1>Check the console to see the results</h1>
+
+    <script>
+        // 61. Display Date and Time
+        console.log("Current Date and Time:", new Date().toString());
+
+        // 62. Check Leap Year
+        function isLeapYear(year) {
+            return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+        }
+        console.log("Is 2024 leap year?", isLeapYear(2024));
+
+        // 63. Format the Date as MM/DD/YYYY
+        function formatDate(date) {
+            let mm = String(date.getMonth() + 1).padStart(2, '0');
+            let dd = String(date.getDate()).padStart(2, '0');
+            let yyyy = date.getFullYear();
+            return `${mm}/${dd}/${yyyy}`;
+        }
+        console.log("Formatted date:", formatDate(new Date()));
+
+        // 64. Display Current Date
+        console.log("Current Date:", new Date().toLocaleDateString());
+
+        // 65. Compare the Value of Two Dates
+        function compareDates(date1, date2) {
+            if (date1.getTime() === date2.getTime()) return "Dates are equal";
+            return date1 < date2 ? "First date is earlier" : "First date is later";
+        }
+        console.log(compareDates(new Date("2023-01-01"), new Date("2023-05-01")));
+
+        // 66. Create a Countdown Timer (example: 5 seconds)
+        function countdown(seconds) {
+            let interval = setInterval(() => {
+                console.log(`Time left: ${seconds}s`);
+                seconds--;
+                if (seconds < 0) {
+                    clearInterval(interval);
+                    console.log("Countdown finished!");
+                }
+            }, 1000);
+        }
+        countdown(5);
+
+        // 67. Remove Specific Item from an Array
+        function removeItem(arr, item) {
+            return arr.filter(i => i !== item);
+        }
+        console.log("After removal:", removeItem([1, 2, 3, 4], 3));
+
+        // 68. Check if an Array Contains a Specified Value
+        function containsValue(arr, value) {
+            return arr.includes(value);
+        }
+        console.log("Array contains 3?", containsValue([1, 2, 3], 3));
+
+        // 69. Insert Item in an Array
+        function insertItem(arr, index, item) {
+            arr.splice(index, 0, item);
+            return arr;
+        }
+        console.log("After insertion:", insertItem([1, 2, 4], 2, 3));
+
+        // 70. Append an Object to an Array
+        function appendObject(arr, obj) {
+            arr.push(obj);
+            return arr;
+        }
+        console.log("After append:", appendObject([{ name: "Alice" }], { name: "Bob" }));
+    </script>
+</body>
+</html>

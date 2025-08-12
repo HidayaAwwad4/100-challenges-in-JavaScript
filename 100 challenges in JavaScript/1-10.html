@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>1-10</title>
+</head>
+<body>
+    <h1>Check the console to see the results</h1>
+
+    <script>
+        // 1. Print "Hello, World!"
+        console.log("Hello, World!");
+
+        // 2. Add Two Numbers
+        function addNumbers(a, b) {
+            return a + b;
+        }
+        console.log("Sum:", addNumbers(5, 7));
+
+        // 3. Calculate Square Root
+        function squareRoot(num) {
+            return Math.sqrt(num);
+        }
+        console.log("Square Root of 16:", squareRoot(16));
+
+        // 4. Calculate the Area of a Triangle
+        function triangleArea(base, height) {
+            return 0.5 * base * height;
+        }
+        console.log("Area of Triangle:", triangleArea(10, 5));
+
+        // 5. Swap Two Variables without Temp Variable
+        let x = 5, y = 10;
+        [x, y] = [y, x];
+        console.log("After Swap:", "x =", x, "y =", y);
+
+        // 6. Solve a Quadratic Equation ax^2 + bx + c = 0
+        function solveQuadratic(a, b, c) {
+            let discriminant = b*b - 4*a*c;
+            if (discriminant > 0) {
+                let root1 = (-b + Math.sqrt(discriminant)) / (2*a);
+                let root2 = (-b - Math.sqrt(discriminant)) / (2*a);
+                return [root1, root2];
+            } else if (discriminant === 0) {
+                let root = -b / (2*a);
+                return [root];
+            } else {
+                return [];
+            }
+        }
+        console.log("Quadratic Roots:", solveQuadratic(1, -3, 2));
+
+        // 7. Convert Kilometers to Miles
+        function kmToMiles(km) {
+            return km * 0.621371;
+        }
+        console.log("10 km in miles:", kmToMiles(10));
+
+        // 8. Convert Celsius to Fahrenheit
+        function celsiusToFahrenheit(celsius) {
+            return (celsius * 9/5) + 32;
+        }
+        console.log("25°C in Fahrenheit:", celsiusToFahrenheit(25));
+
+        // 9. Generate a Random Number between 1 and 100
+        function randomNumber() {
+            return Math.floor(Math.random() * 100) + 1;
+        }
+        console.log("Random Number:", randomNumber());
+
+        // 10. Check If a Number is Positive, Negative, or Zero
+        function checkNumber(num) {
+            if (num > 0) {
+                return "Positive";
+            } else if (num < 0) {
+                return "Negative";
+            } else {
+                return "Zero";
+            }
+        }
+        console.log("Check 5:", checkNumber(5));
+        console.log("Check -3:", checkNumber(-3));
+        console.log("Check 0:", checkNumber(0));
+    </script>
+</body>
+</html>
